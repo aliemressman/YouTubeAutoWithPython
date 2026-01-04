@@ -1,131 +1,197 @@
-🎬 YouTube Video Downloader
+# 🎬 YouTube Video Downloader
 
-YouTube videolarını indirip MP4 formatına dönüştüren, Streamlit tabanlı basit ve kullanışlı bir web uygulaması.
+YouTube videolarını indirip MP4 formatına dönüştüren, Streamlit tabanlı kullanıcı dostu web uygulaması.
 
-🚀 Özellikler
+---
 
-🎬 YouTube’dan doğrudan video indirme
+## 🚀 Özellikler
 
-🔄 Otomatik MP4 formatına dönüştürme
+- 🎬 YouTube'dan doğrudan video indirme
+- 🔄 Otomatik MP4 formatına dönüştürme
+- 👁️ Yerleşik video önizleme
+- 📊 Dosya boyutu kontrolü ve uyarı sistemi
+- 💾 Tek tıkla video indirme
+- 🧹 Kolay dosya ve indirme yönetimi
 
-👁️ Yerleşik video önizleme
+---
 
-📊 Dosya boyutu kontrolü ve uyarı sistemi
+## 🛠 Gereksinimler
 
-💾 Tek tıkla video indirme
+- **Python 3.8+**
+- **FFmpeg** (video dönüştürme için)
 
-🧹 Kolay dosya ve indirme yönetimi
+---
 
-🛠 Gereksinimler
+## 📦 Kurulum
 
-Python 3.8+
+### 1️⃣ Depoyu Klonlayın
+```bash
+git clone https://github.com/kullaniciadi/youtube-downloader.git
+cd youtube-downloader
+```
 
-FFmpeg (video dönüştürme için)
+### 2️⃣ Sanal Ortam Oluşturun
 
-📦 Kurulum
-1️⃣ Sanal Ortam Oluşturma
-
-Windows
-
+**Windows:**
+```bash
 python -m venv venv
 venv\Scripts\activate
+```
 
-
-macOS / Linux
-
+**macOS / Linux:**
+```bash
 python3 -m venv venv
 source venv/bin/activate
+```
 
-2️⃣ FFmpeg Kurulumu
+### 3️⃣ FFmpeg Kurulumu
 
-Windows (PowerShell – Yönetici olarak)
-
+**Windows (PowerShell - Yönetici olarak):**
+```powershell
 winget install Gyan.FFmpeg
+```
 
-
-macOS
-
+**macOS:**
+```bash
 brew install ffmpeg
+```
 
+**Linux (Debian/Ubuntu):**
+```bash
+sudo apt update && sudo apt install ffmpeg
+```
 
-Linux (Debian/Ubuntu)
-
-sudo apt install ffmpeg
-
-
-Kurulumdan sonra doğrulamak için:
-
+**Kurulumu Doğrulayın:**
+```bash
 ffmpeg -version
+```
 
-3️⃣ Python Bağımlılıklarını Yükleme
+### 4️⃣ Bağımlılıkları Yükleyin
+```bash
 pip install -r requirements.txt
+```
 
-▶️ Kullanım
+---
 
-Uygulamayı başlatmak için:
+## ▶️ Kullanım
 
+### Uygulamayı Başlatma
+```bash
 streamlit run index.py
+```
 
-
-Uygulama varsayılan olarak şu adreste açılır:
-
+Uygulama otomatik olarak tarayıcınızda açılacaktır:
+```
 http://localhost:8501
+```
 
-🧭 Nasıl Kullanılır?
+### Nasıl Kullanılır?
 
-YouTube video URL’sini yapıştır
+1. YouTube video URL'sini giriş kutusuna yapıştırın
+2. **Download** butonuna tıklayın
+3. Video indirme ve MP4 dönüştürme işlemini bekleyin
+4. Uygulama içinden önizlemeyi izleyin (isteğe bağlı)
+5. **Download Video** butonu ile dosyayı bilgisayarınıza indirin
 
-Download butonuna tıkla
+---
 
-Video indirme ve dönüştürme işleminin tamamlanmasını bekle
+## 🗂 Dosya Yapısı
+```
+youtube-downloader/
+├── index.py              # Ana Streamlit uygulaması
+├── requirements.txt      # Python bağımlılıkları
+├── README.md             # Proje dokümantasyonu
+├── .gitignore            # Git ignore kuralları
+└── downloads/            # İndirilen videolar (otomatik oluşturulur)
+```
 
-Uygulama içinden önizlemeyi izle
+---
 
-Download Video ile MP4 dosyasını indir
+## ⚙️ Yapılandırma
 
-🗂 Dosya Yapısı
-python_youtube_auto/
-├── index.py           # Ana Streamlit uygulaması
-├── requirements.txt   # Python bağımlılıkları
-├── README.md          # Proje dokümantasyonu
-└── downloads/         # İndirilen videolar
+`index.py` dosyasındaki sabit değerleri düzenleyerek uygulamayı özelleştirebilirsiniz:
+```python
+DOWNLOAD_DIR = "downloads"              # Videoların indirileceği klasör
+MAX_FILE_SIZE_WARNING_MB = 200         # Dosya boyutu uyarı limiti (MB)
+```
 
-⚙️ Ayarlar
+---
 
-index.py dosyası içinden aşağıdaki ayarları değiştirebilirsiniz:
+## 🧯 Sorun Giderme
 
-DOWNLOAD_DIR
-→ Videoların indirileceği klasör
+### FFmpeg Bulunamıyor Hatası
 
-MAX_FILE_SIZE_WARNING_MB
-→ Dosya boyutu uyarı limiti
-→ Varsayılan: 200 MB
+**Çözüm:**
+1. FFmpeg'in kurulu olduğunu doğrulayın:
+```bash
+   ffmpeg -version
+```
+2. Kurulumdan sonra terminali kapatıp yeniden açın
+3. Gerekirse bilgisayarı yeniden başlatın
 
-🧯 Sorun Giderme
-❌ FFmpeg Bulunamıyor
+### Video İndirme Başarısız
 
-FFmpeg’in kurulu olduğunu kontrol edin:
+**Olası Nedenler:**
+- İnternet bağlantısı sorunu
+- Geçersiz YouTube URL'si
+- VPN/Proxy kullanımı
+- YouTube tarafından erişim engeli
 
-ffmpeg -version
+**Çözüm:**
+- İnternet bağlantınızı kontrol edin
+- URL'nin doğru formatda olduğundan emin olun (`youtube.com` veya `youtu.be`)
+- VPN/Proxy varsa devre dışı bırakın
+- Farklı bir video URL'si deneyin
+
+### Video Önizleme Çalışmıyor
+
+**Çözüm:**
+- Dosya boyutu 200 MB'dan büyükse tarayıcı oynatamayabilir
+- "Download Video" butonunu kullanarak dosyayı indirin
+- Yerel video oynatıcınızda açın (VLC, Windows Media Player, vb.)
+
+### Dönüştürme Hatası
+
+**Çözüm:**
+- FFmpeg'in düzgün kurulu olduğundan emin olun
+- Orijinal dosya yine de indirilebilir
+- Farklı bir video formatı deneyin
+
+---
+
+## 📝 requirements.txt
+```
+streamlit>=1.28.0
+yt-dlp>=2023.11.0
+```
+
+---
+
+## 🔒 Güvenlik ve Gizlilik
+
+- Tüm video işlemleri **yerel olarak** gerçekleştirilir
+- Hiçbir veri üçüncü taraf sunuculara gönderilmez
+- İndirilen dosyalar sadece sizin bilgisayarınızda saklanır
+
+---
+
+## ⚠️ Yasal Uyarı
+
+Bu araç **yalnızca kişisel ve eğitim amaçlı kullanım** içindir.
+
+- YouTube'un [Hizmet Koşullarına](https://www.youtube.com/t/terms) uymak kullanıcının sorumluluğundadır
+- Telif hakkıyla korunan içeriği izinsiz indirmek yasadışıdır
+- Bu aracı kullanarak tüm yasal sorumluluğu kabul etmiş olursunuz
+
+---
 
 
-Kurulumdan sonra terminali yeniden başlatın
+## 🌟 Teşekkürler
 
-❌ Video İndirme Başarısız
+Bu proje şu harika açık kaynak projelerle mümkün oldu:
 
-İnternet bağlantınızı kontrol edin
+- [Streamlit](https://streamlit.io/) - Web arayüzü
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) - YouTube video indirme
+- [FFmpeg](https://ffmpeg.org/) - Video dönüştürme
 
-YouTube URL’sinin geçerli olduğundan emin olun
-
-VPN / Proxy kullanıyorsanız devre dışı bırakmayı deneyin
-
-🌐 Tarayıcı Uyumluluğu
-
-Dosyayı indirip yerel video oynatıcınızda açın
-
-Tarayıcı geliştirici konsolundaki hata mesajlarını kontrol edin
-
-⚠️ Yasal Uyarı
-
-Bu araç yalnızca kişisel kullanım içindir.
-YouTube’un Hizmet Koşullarına uymak kullanıcının sorumluluğundadır.
+---
